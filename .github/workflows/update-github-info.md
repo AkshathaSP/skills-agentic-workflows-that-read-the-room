@@ -1,0 +1,47 @@
+---
+name: update-github-info
+description: Keep the GitHub Info page current with practical, sourced updates from the official GitHub Blog and Changelog.
+intent: Help developers learn GitHub faster by keeping the GitHub Info page current with practical updates from official GitHub sources.
+strict: true
+on:
+  schedule: daily
+  workflow_dispatch:
+  skip-if-match: 'is:pr is:open in:title "[github-info] "'
+permissions:
+  contents: read
+  pull-requests: read
+tools:
+  edit:
+  web-fetch:
+engine:
+  id: copilot
+  copilot-sdk: true
+network:
+  allowed:
+    - github.blog
+    - github.com
+safe-outputs:
+  create-pull-request:
+    title-prefix: "[github-info] "
+    draft: false
+    allowed-files:
+      - site/content/github-info.md
+---
+
+# Update GitHub Info
+
+Read `notes/mona-notes.md` and the current `site/content/github-info.md`. Then
+web-fetch both https://github.blog/latest/ and
+https://github.blog/changelog/. Use only details supported by those pages.
+
+Select new items published in the last seven days that give developers concise,
+practical guidance about GitHub. Avoid duplicating sources already represented
+in the page. Update only `site/content/github-info.md`, preserving its existing
+editorial direction and useful content. For every update, include a direct link
+to its GitHub Blog or Changelog source; do not add unsupported details.
+
+Open one non-draft pull request for Mona to review, with a concise summary and
+the source links in its description. Use only the configured
+`create-pull-request` safe output; do not write directly to GitHub or change
+other files. If there are no new, relevant items or the page needs no change,
+call `noop` with a brief reason instead of opening an empty pull request.
