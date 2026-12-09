@@ -10,6 +10,7 @@ on:
 permissions:
   contents: read
   pull-requests: read
+model: gpt-4.1
 tools:
   edit:
   web-fetch:
@@ -20,6 +21,7 @@ network:
   allowed:
     - github.blog
     - github.com
+    - awesome-copilot.github.com
 safe-outputs:
   create-pull-request:
     title-prefix: "[github-info] "
@@ -31,14 +33,20 @@ safe-outputs:
 # Update GitHub Info
 
 Read `notes/mona-notes.md` and the current `site/content/github-info.md`. Then
-web-fetch both https://github.blog/latest/ and
-https://github.blog/changelog/. Use only details supported by those pages.
+web-fetch these sources:
+
+- https://github.blog/latest/
+- https://github.blog/changelog/
+- https://awesome-copilot.github.com/workflows/
+
+Use only details supported by those pages.
 
 Select new items published in the last seven days that give developers concise,
 practical guidance about GitHub. Avoid duplicating sources already represented
-in the page. Update only `site/content/github-info.md`, preserving its existing
-editorial direction and useful content. For every update, include a direct link
-to its GitHub Blog or Changelog source; do not add unsupported details.
+in the page. Include relevant Awesome Copilot workflows alongside GitHub Blog
+and Changelog items. Update only `site/content/github-info.md`, preserving its
+existing editorial direction and useful content. For every update, include a
+direct link to its source; do not add unsupported details.
 
 Open one non-draft pull request for Mona to review, with a concise summary and
 the source links in its description. Use only the configured
