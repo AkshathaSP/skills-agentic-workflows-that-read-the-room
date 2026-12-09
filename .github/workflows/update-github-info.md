@@ -10,13 +10,12 @@ on:
 permissions:
   contents: read
   pull-requests: read
-model: gpt-5.6-luna
 tools:
   edit:
   web-fetch:
 engine:
   id: copilot
-  copilot-sdk: true
+  model: gpt-5.6-luna
 network:
   allowed:
     - github.blog
