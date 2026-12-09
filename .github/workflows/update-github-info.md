@@ -10,7 +10,7 @@ on:
 permissions:
   contents: read
   pull-requests: read
-model: gpt-4.1
+model: gpt-5.6-luna
 tools:
   edit:
   web-fetch:
