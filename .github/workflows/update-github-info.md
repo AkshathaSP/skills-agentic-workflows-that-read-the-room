@@ -15,9 +15,7 @@ tools:
   web-fetch:
 engine:
   id: copilot
-  model: gpt-5.6-luna
-  fallback-models:
-    - gpt-5.6-luna-free-auto
+  model: gpt-5.6-luna-free-auto
 network:
   allowed:
     - github.blog
